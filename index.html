@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="どうぶつしょうぎの初手4通りを比較し、終局までの棋譜をたどれます。">
+  <meta name="theme-color" content="#faf8f1">
+  <title>どうぶつしょうぎラボ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <h1 class="sr-only">どうぶつしょうぎラボ</h1>
+    <section id="explore" aria-label="棋譜の探索">
+      <div class="explorer">
+        <div class="board-panel panel">
+          <div class="board-heading"><strong id="step-label"></strong><span id="turn-label" class="turn"></span></div>
+          <div class="play-area">
+            <div class="stand" id="back-hand"></div>
+            <div class="grid-layout">
+              <div class="file-labels" aria-hidden="true"><span>A</span><span>B</span><span>C</span></div>
+              <div class="rank-labels" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+              <div id="board" class="board" role="group" aria-label="どうぶつしょうぎの盤面"></div>
+            </div>
+            <div class="stand" id="front-hand"></div>
+          </div>
+          <div class="playback" aria-label="棋譜操作">
+            <button id="reset" type="button">初期局面</button>
+            <button id="back" type="button">一手戻る</button>
+            <button id="best" type="button" class="primary">最善手で進む</button>
+            <button id="play" type="button">自動再生</button>
+          </div>
+          <p id="board-note"></p>
+          <button type="button" id="retry-data" hidden>再読み込み</button>
+          <p class="sr-only" id="status" role="status"></p>
+        </div>
+        <div class="explorer-side">
+          <div class="moves-panel panel">
+            <h2 id="moves-heading">候補手の評価</h2>
+            <span id="moves-loading" aria-hidden="true" hidden></span>
+            <p id="move-hint"></p>
+            <div class="table-scroll moves-scroll" id="moves-scroll">
+              <table class="game-table moves-table" id="moves-table" aria-labelledby="moves-heading" aria-busy="false">
+                <thead><tr><th scope="col">駒</th><th scope="col">指し手</th><th scope="col">評価</th></tr></thead>
+                <tbody id="moves"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="history-panel panel">
+            <h2 id="history-heading">棋譜</h2>
+            <div class="table-scroll history-scroll" id="history-scroll">
+              <table class="game-table history-table" aria-labelledby="history-heading">
+                <thead><tr><th scope="col">No.</th><th scope="col">駒</th><th scope="col">指し手</th></tr></thead>
+                <tbody id="history"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div><a href="https://github.com/tanakat01/dobutsu/">完全解析・公開データ</a><a href="https://ipsj.ixsq.nii.ac.jp/records/62415">論文</a><a href="analysis-license.txt">データのライセンス</a><a href="positions/clausecker-LICENSE.txt">解析コードのライセンス</a></div>
+    </footer>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
